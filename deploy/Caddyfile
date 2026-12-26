@@ -1,0 +1,11 @@
+# Supabase's own site: the API, plus the dashboard behind a password.
+import /etc/charalogue/supabase.caddy
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+	header {
+		-server
+		Strict-Transport-Security "max-age=31536000"
+	}
+	reverse_proxy charalogue:3000
+}

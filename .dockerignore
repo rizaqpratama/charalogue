@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+test-results
+playwright-report
+coverage
+tests
+deploy
+supabase
+backups
+.env*
+**/*.env
+*.md
+*.tsbuildinfo

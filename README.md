@@ -64,6 +64,7 @@ src/server
   actions          All writes, as server actions
   generation       AI provider adapters and the job runner
 supabase/migrations  Schema, identity rules, access rules
+deploy             Scripts for hosting it all yourself
 ```
 
 - **Writes** go through `runAction`, which checks the session, validates with the same Zod schema as the form, and turns errors into readable messages.
@@ -92,6 +93,8 @@ These are enforced in Postgres, not only in the UI:
 Every user-owned table has row level security. Foreign keys include the owner, so a row can't point at another user's data. Storage paths start with the user's id, and policies check it.
 
 ## Deploy
+
+To run everything on your own server instead of Supabase Cloud and Vercel, see [deploy/README.md](deploy/README.md).
 
 **1. Supabase**
 

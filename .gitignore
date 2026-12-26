@@ -49,3 +49,9 @@ next-env.d.ts
 # supabase cli state
 /supabase/.temp/
 /supabase/.branches/
+
+# self-hosting: secrets and local state
+/deploy/*.env
+/deploy/install.log
+/deploy/supabase-dir
+/backups/
