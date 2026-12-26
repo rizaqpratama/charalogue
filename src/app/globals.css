@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-identity: var(--identity);
+  --color-identity-foreground: var(--identity-foreground);
+  --color-canvas: var(--canvas);
+  --font-heading: var(--font-geist-sans);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Charcoal neutrals carry the interface so that images supply the color.
+ * Purple (--identity) is reserved for identity: canonical references, locks, the current
+ * place in navigation, and focus. Buttons stay neutral.
+ */
+:root {
+  --canvas: oklch(0.945 0.003 290);
+  --background: oklch(0.985 0.002 290);
+  --foreground: oklch(0.22 0.008 290);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.24 0.01 290);
+  --primary-foreground: oklch(0.985 0.002 290);
+  --secondary: oklch(0.945 0.004 290);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.95 0.004 290);
+  --muted-foreground: oklch(0.49 0.012 290);
+  --accent: oklch(0.94 0.006 290);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.55 0.2 25);
+  --border: oklch(0.9 0.005 290);
+  --input: oklch(0.86 0.006 290);
+  --ring: oklch(0.58 0.15 295);
+  --identity: oklch(0.52 0.17 295);
+  --identity-foreground: oklch(0.99 0.004 295);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.965 0.003 290);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+}
+
+.dark {
+  --canvas: oklch(0.145 0.004 290);
+  --background: oklch(0.18 0.005 290);
+  --foreground: oklch(0.94 0.004 290);
+  --card: oklch(0.215 0.006 290);
+  --popover: oklch(0.235 0.007 290);
+  --primary: oklch(0.93 0.004 290);
+  --primary-foreground: oklch(0.2 0.008 290);
+  --secondary: oklch(0.27 0.008 290);
+  --muted: oklch(0.25 0.007 290);
+  --muted-foreground: oklch(0.7 0.012 290);
+  --accent: oklch(0.285 0.01 290);
+  --destructive: oklch(0.7 0.17 22);
+  --border: oklch(0.29 0.008 290);
+  --input: oklch(0.36 0.01 290);
+  --ring: oklch(0.68 0.13 295);
+  --identity: oklch(0.76 0.115 297);
+  --identity-foreground: oklch(0.2 0.03 295);
+  --sidebar: oklch(0.16 0.005 290);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Behind transparent or letterboxed images. */
+@utility bg-stage {
+  background-color: var(--canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
